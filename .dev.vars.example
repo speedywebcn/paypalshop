@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development (never commit secrets)
+SESSION_SECRET=dev-change-me-to-a-long-random-string
+PAYPAL_CLIENT_ID=
+PAYPAL_CLIENT_SECRET=
+PAYPAL_WEBHOOK_ID=
+PAYPAL_MODE=sandbox

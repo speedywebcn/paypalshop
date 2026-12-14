@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "routy-order-portal",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-05-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Bind custom domain in dashboard or via routes after first deploy:
+  // "routes": [{ "pattern": "order.routy.vip/*", "zone_name": "routy.vip" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "order-routy",
+      "database_id": "b0d087fc-9fc3-4ab4-ba68-00eb97ffa99f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "order-routy"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS",
+      "id": "92f2e3f4699f41ce800a9f29b0241cae"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Routy Order Portal",
+    "PORTAL_DOMAIN": "order.routy.vip",
+    "NOTIFY_EMAIL": "info@routy.vip",
+    "SAMPLE_UNIT_PRICE_USD": "45",
+    "PAYPAL_NCP_LINK": "https://www.paypal.com/ncp/payment/3A9X9NNSMGH6A"
+  }
+  // Secrets (set via `wrangler secret put`):
+  // PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID, SESSION_SECRET
+}
